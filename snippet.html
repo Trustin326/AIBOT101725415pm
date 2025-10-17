@@ -1,0 +1,50 @@
+<!doctype html><html><head>
+<meta charset="utf-8"/>
+<title>Demo Snippet</title>
+<!-- 1) WebLLM runtime (browser-based LLM) -->
+<script src="https://unpkg.com/@mlc-ai/web-llm/dist/web-llm.min.js"></script>
+</head><body>
+  <!-- 2) Demo UI (example) -->
+  <div id="demo-bizbot" class="demo" data-mode="chat">
+    <div class="tabs">
+      <button class="tab-chat">Chat Mode</button>
+      <button class="tab-feature">Feature Mode</button>
+      <select class="sample">
+        <option value="Plan">Plan</option>
+        <option value="Funnel">Funnel</option>
+      </select>
+    </div>
+    <h3>Sample prompt</h3>
+    <textarea class="prompt"></textarea>
+    <button class="copy">Copy Sample</button>
+    <h3>Your chat message</h3>
+    <textarea class="chat" placeholder="Type your message"></textarea>
+    <button class="run">Run</button>
+    <div class="output" style="white-space:pre-wrap;border:1px dashed #ccc;min-height:120px;margin-top:10px;padding:8px"></div>
+    <div class="notice" style="display:none;margin-top:8px;background:#111;color:#fff;padding:8px;border-radius:8px">
+      Upgrade to unlock unlimited use.
+    </div>
+  </div>
+
+  <!-- 3) The demo engine -->
+  <script src="main.js"></script>
+
+  <!-- 4) Initialize the demo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDemo('demo-bizbot', {
+        slug: 'bizbot',
+        welcome: "Hi, I'm BizBot!",
+        example: "Give me 3 product ideas for busy moms I can sell for $7.",
+        prompts: {
+          Plan: "Give me 3 product ideas for busy moms I can sell for $7.",
+          Funnel: "Outline a 3-step funnel for a $7 ebook + order bump."
+        },
+        samples: {
+          Plan: "• Mom-Meal Planner\n• 15-Minute Home Workout\n• Family Budget Starter",
+          Funnel: "1) Landing page\n2) Checkout + order bump\n3) 2 follow-up emails"
+        }
+      });
+    });
+  </script>
+</body></html>
